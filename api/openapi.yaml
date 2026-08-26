@@ -1,0 +1,145 @@
+# ABOUTME: Defines the language neutral HTTP contract for the notes application.
+# ABOUTME: Drives TypeScript type generation and documents the Go server behavior.
+openapi: 3.1.0
+info:
+  title: Paper Notes API
+  version: 1.0.0
+  description: Create, read, update, and delete short notes.
+servers:
+  - url: http://localhost:8080
+paths:
+  /notes:
+    get:
+      operationId: listNotes
+      summary: List every note
+      responses:
+        "200":
+          description: Notes ordered by identifier
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Note"
+    post:
+      operationId: createNote
+      summary: Create a note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NoteInput"
+      responses:
+        "201":
+          description: Note created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Note"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /notes/{id}:
+    parameters:
+      - $ref: "#/components/parameters/NoteId"
+    get:
+      operationId: getNote
+      summary: Read one note
+      responses:
+        "200":
+          description: Requested note
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Note"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      operationId: updateNote
+      summary: Replace one note
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NoteInput"
+      responses:
+        "200":
+          description: Updated note
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Note"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteNote
+      summary: Delete one note
+      responses:
+        "204":
+          description: Note deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    NoteId:
+      name: id
+      in: path
+      required: true
+      description: Numeric note identifier
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    BadRequest:
+      description: Request is invalid
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Note does not exist
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Note:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - title
+        - content
+      properties:
+        id:
+          type: integer
+          minimum: 1
+        title:
+          type: string
+          minLength: 1
+        content:
+          type: string
+    NoteInput:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+          minLength: 1
+        content:
+          type: string
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+        - message
+      properties:
+        message:
+          type: string
+

@@ -1,0 +1,8 @@
+<!-- ABOUTME: Supplies a lightweight notebook favicon so the browser loads the page without missing assets. -->
+<!-- ABOUTME: Uses the same paper, ink, and terracotta colors as the notes interface. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#f3ebdb"/>
+  <path d="M17 14h35v42H17z" fill="#fff9ed" stroke="#332b24" stroke-width="3"/>
+  <path d="M12 19h10M12 29h10M12 39h10M12 49h10" stroke="#a44730" stroke-width="3" stroke-linecap="round"/>
+  <path d="M29 25h15M29 34h15M29 43h11" stroke="#706155" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "openapi-notes-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "check:api": "openapi-typescript ../api/openapi.yaml --check -o src/api/schema.ts",
+    "dev": "vite",
+    "generate:api": "openapi-typescript ../api/openapi.yaml -o src/api/schema.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "30.0.1",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3",
+    "vite": "8.2.2",
+    "vitest": "4.1.11"
+  }
+}

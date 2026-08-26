@@ -1,0 +1,6 @@
+# ABOUTME: Keeps installed dependencies and build output out of version control.
+# ABOUTME: Leaves the generated API declarations visible for review and drift checks.
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+
